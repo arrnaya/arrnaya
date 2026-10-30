@@ -12,9 +12,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: "https://www.arrnaya.com/blog",
-      lastModified: new Date("2026-09-01"),
+      lastModified: new Date("2026-10-30"),
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: "https://www.arrnaya.com/blog/crypto-hacks-key-compromise-security",
+      lastModified: new Date("2026-10-30"),
+      changeFrequency: "yearly",
+      priority: 0.8,
     },
     {
       url: "https://www.arrnaya.com/blog/fhe-blockchain-privacy-layer",

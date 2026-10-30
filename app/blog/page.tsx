@@ -36,6 +36,15 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "crypto-hacks-key-compromise-security",
+    title: "It's the Keys, Not the Chain: Why Private Key Compromise Drives Most Crypto Hack Losses",
+    excerpt:
+      "DefiLlama's data shows roughly 60% of all value stolen in crypto traces to compromised, weak, or phished private keys — not broken blockchains. A teardown of the October 2026 Binance hot wallet drain, a decade of key-compromise incidents, and the custody architecture that makes a single stolen key worthless.",
+    category: "Security & Custody",
+    date: "October 2026",
+    readTime: "28 min read",
+  },
+  {
     slug: "fhe-blockchain-privacy-layer",
     title: "Fully Homomorphic Encryption: The Missing Privacy Layer for Blockchain",
     excerpt:

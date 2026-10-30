@@ -8,11 +8,11 @@
 ## 🟢 System Status
 
 ```
-Last session:        2026-09-01
-Last post published: Fully Homomorphic Encryption: The Missing Privacy Layer for Blockchain (2026-09-01)
-Last pillar used:    Cryptography & Privacy (user-provided topic + local/FHE.md outline)
+Last session:        2026-10-30
+Last post published: It's the Keys, Not the Chain: Why Private Key Compromise Drives Most Crypto Hack Losses (2026-10-30)
+Last pillar used:    Security & Custody (user-provided topic, DefiLlama screenshot + pasted banking-loss sources)
 Next pillar due:     Payments & Cards OR Regulatory
-Posts published (all time): 15
+Posts published (all time): 16
 Posts archived (all time):  0
 Current streak:      1 day
 Approval pending:    None — website redesign (warm editorial theme per reference-design.webp) was approved and merged to main on 2026-08-17/18; live design system is now the warm cream/terracotta/sage/dusty-blue theme, not the old dark violet one
@@ -39,6 +39,7 @@ Approval pending:    None — website redesign (warm editorial theme per referen
 | 13 | 2026-08-17 | The Trust Stack: How ERC-7662, ERC-7857, ERC-8126 & ERC-8196 Give Anonymous AI Agents On-Chain Credibility | AI & Blockchain | `ai-agent-trust-stack-erc-standards` | — | PUBLISHED |
 | 14 | 2026-08-17 | T-REX Reloaded: How ERC-3643 Is Rewiring Real-World Asset Tokenization | RWA & Compliance | `erc-3643-trex-rwa-tokenization` | — | PUBLISHED |
 | 15 | 2026-09-01 | Fully Homomorphic Encryption: The Missing Privacy Layer for Blockchain | Cryptography & Privacy | `fhe-blockchain-privacy-layer` | — | PUBLISHED |
+| 16 | 2026-10-30 | It's the Keys, Not the Chain: Why Private Key Compromise Drives Most Crypto Hack Losses | Security & Custody | `crypto-hacks-key-compromise-security` | — | PUBLISHED |
 
 ---
 
@@ -119,6 +120,7 @@ Full redesign inspired by `reference-design.webp` (a VAST Data–style layout), 
 - Banking 5.0 / Industry 5.0 financial services / AI-human collaboration in banking / embedded finance / BaaS / Open Banking ecosystems / 4Ps and 10Ps framework
 - Musk post-scarcity thesis / "money won't matter by 2036" / AI-driven deflation / Baumol effect / Engels' pause / UHI vs UBI / distribution economics / Economist interview dissection
 - AI agent trust standards / ERC-7662 (agent NFTs) / ERC-7857 (verifiable private metadata transfer, TEE/ZKP) / ERC-8004 (Trustless Agents identity registry) / ERC-8126 (agent verification & risk scoring) / ERC-8196 (policy-bound agentic wallet execution) / hosting trust trap / entropy commit-reveal / agent audit trails
+- Crypto hack loss data / private key compromise as dominant loss cause / DefiLlama technique breakdown / Binance 14 EIP-7702 drain (Oct 2026) / five key failure modes / effective threshold (k_eff) / L_max blast-radius formula / hot float sizing / signing-boundary policy engine / banking-loss comparison (IMF $4.1T, Japan ¥96T, FDIC 2023) — distinct from `institutional-custody-architecture` (that one is MPC/HSM mechanics; this one is loss data + operational controls)
 - ERC-3643 / T-REX protocol deep dive / six-contract compliance architecture / ONCHAINID / Identity Registry / modular Compliance module / agent forced-transfer & recovery / T-REX Ledger multi-chain orchestration / Apex Group $100B tokenization deal (note: distinct, standard-specific follow-up to the July 2025 `rwa-tokenization` post — not a repeat)
 
 ### Available — High Priority
@@ -194,10 +196,20 @@ Full redesign inspired by `reference-design.webp` (a VAST Data–style layout), 
 | The Trust Stack: ERC-7662, ERC-7857, ERC-8126 & ERC-8196 | https://www.arrnaya.com/blog/ai-agent-trust-stack-erc-standards |
 | T-REX Reloaded: ERC-3643 & RWA Tokenization | https://www.arrnaya.com/blog/erc-3643-trex-rwa-tokenization |
 | Fully Homomorphic Encryption: The Missing Privacy Layer for Blockchain | https://www.arrnaya.com/blog/fhe-blockchain-privacy-layer |
+| It's the Keys, Not the Chain (crypto hacks / key compromise) | https://www.arrnaya.com/blog/crypto-hacks-key-compromise-security |
 
 ---
 
 ## 📋 Decisions Log
+
+### 2026-10-30 — Key-Compromise / Crypto Hack Losses Blog Published (breaking-news post)
+**Decision:** Publish 16th blog post: It's the Keys, Not the Chain: Why Private Key Compromise Drives Most Crypto Hack Losses
+**Scope:** Created `/app/blog/crypto-hacks-key-compromise-security/page.tsx`, updated blog index, sitemap (blog index lastModified → 2026-10-30), memory.md
+**Source:** User-provided DefiLlama /hacks screenshot (as of Oct 30 2026: $26.977B total, $9.286B DeFi, $3.691B bridges, 2026 YTD $8.154B / 322 incidents, technique pie) + pasted banking-loss sources. Binance incident researched live (after model cutoff): CoinDesk (Binance 14 `0x28C6…1d60`, ~20:24 UTC Oct 29, EIP-7702 delegation → sweeper, freezes: Tether >1.567B, Circle ~$823M, Ripple ~$200M, WLF $27M), threatlandscape.io, penligent.ai; Bitget ~$387.5M (Sep 24 2026) via PYMNTS; LuBian 127,426 BTC weak-entropy via The Block/Arkham.
+**Figure discrepancy (important for any future update):** DefiLlama lists Binance at $5.78B, but news reports put gross hot-wallet outflows at $2.5–3.3B (analysts cite $2.5–5.8B depending on scope). Post cites DefiLlama's figure explicitly and the reported range, with a "Developing Incident" callout. When Binance publishes a root-cause/confirmed loss, update via the content-update protocol (dateModified, sitemap, visible "Updated" marker).
+**Source corrections applied to the user's pasted list:** NYT URLs used `/2009-04-22/` date format (404) — corrected to `/2009/04/22/`; IMF $4.1T link in the paste pointed at an unrelated Hoshi seminar PDF — cited Guardian + NYT instead; avoided the paste's internally inconsistent "SVB alone $17.8B" figure — used Federal Register $18.7B combined + FDIC 2024 AR revised $19.4B/$2.7B (verified in the PDF). Banking table explicitly caveats that bank losses are credit/liquidity, not theft.
+**Design:** Terracotta `#c2703f` primary + dusty-blue `#6f8fa3` secondary (banking section), red `#b0432f` for danger. 12 TOC entries, 6 tables, 5 code/formula blocks (aggregation math with ex-Binance robustness check, 7702 sequence, k_eff formula, signing-boundary preflight TS, L_max + hot-float formula, tiered YAML policy), 2 pull quotes, 2 numbered step lists, 4-panel limits grid, 9 FAQ items.
+**Status:** COMPLETE (not committed — awaiting user)
 
 ### 2026-09-01 — CBDC/DeFi Content Refresh + Established the Content-Update Protocol
 **Decision:** User hand-edited `app/blog/cbdc-defi/page.tsx` directly (refreshed TVL stat, added an India e-Rupee section, added outbound citations) and asked how to commit it and handle it SEO-wise. Established the standing protocol for future content edits to already-published posts:
