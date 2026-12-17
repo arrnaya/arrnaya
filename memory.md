@@ -8,11 +8,11 @@
 ## 🟢 System Status
 
 ```
-Last session:        2026-10-30
-Last post published: It's the Keys, Not the Chain: Why Private Key Compromise Drives Most Crypto Hack Losses (2026-10-30)
-Last pillar used:    Security & Custody (user-provided topic, DefiLlama screenshot + pasted banking-loss sources)
+Last session:        2026-12-17
+Last post published: AI Agent Departments: The Memory, Autonomy Gates, and Unit Economics Behind a Three-Person Company (2026-12-17)
+Last pillar used:    AI & Operations (user-provided PDF + YouTube interview)
 Next pillar due:     Payments & Cards OR Regulatory
-Posts published (all time): 16
+Posts published (all time): 17
 Posts archived (all time):  0
 Current streak:      1 day
 Approval pending:    None — website redesign (warm editorial theme per reference-design.webp) was approved and merged to main on 2026-08-17/18; live design system is now the warm cream/terracotta/sage/dusty-blue theme, not the old dark violet one
@@ -40,6 +40,7 @@ Approval pending:    None — website redesign (warm editorial theme per referen
 | 14 | 2026-08-17 | T-REX Reloaded: How ERC-3643 Is Rewiring Real-World Asset Tokenization | RWA & Compliance | `erc-3643-trex-rwa-tokenization` | — | PUBLISHED |
 | 15 | 2026-09-01 | Fully Homomorphic Encryption: The Missing Privacy Layer for Blockchain | Cryptography & Privacy | `fhe-blockchain-privacy-layer` | — | PUBLISHED |
 | 16 | 2026-10-30 | It's the Keys, Not the Chain: Why Private Key Compromise Drives Most Crypto Hack Losses | Security & Custody | `crypto-hacks-key-compromise-security` | — | PUBLISHED |
+| 17 | 2026-12-17 | AI Agent Departments: The Memory, Autonomy Gates, and Unit Economics Behind a Three-Person Company | AI & Operations | `ai-agent-departments-architecture` | — | PUBLISHED |
 
 ---
 
@@ -121,6 +122,7 @@ Full redesign inspired by `reference-design.webp` (a VAST Data–style layout), 
 - Musk post-scarcity thesis / "money won't matter by 2036" / AI-driven deflation / Baumol effect / Engels' pause / UHI vs UBI / distribution economics / Economist interview dissection
 - AI agent trust standards / ERC-7662 (agent NFTs) / ERC-7857 (verifiable private metadata transfer, TEE/ZKP) / ERC-8004 (Trustless Agents identity registry) / ERC-8126 (agent verification & risk scoring) / ERC-8196 (policy-bound agentic wallet execution) / hosting trust trap / entropy commit-reveal / agent audit trails
 - Crypto hack loss data / private key compromise as dominant loss cause / DefiLlama technique breakdown / Binance 14 EIP-7702 drain (Oct 2026) / five key failure modes / effective threshold (k_eff) / L_max blast-radius formula / hot float sizing / signing-boundary policy engine / banking-loss comparison (IMF $4.1T, Japan ¥96T, FDIC 2023) — distinct from `institutional-custody-architecture` (that one is MPC/HSM mechanics; this one is loss data + operational controls)
+- AI agent departments / agent teams / role specs / three-tier agent memory (policy, logbook, lessons) / supersession-aware recall / leased Postgres task queue / clean-run failure bound for autonomy / cost per accepted result / memory poisoning — distinct from `ai-agents-the-learning-loop-moat` (that one is the strategic case in treasury; this one is the operating architecture)
 - ERC-3643 / T-REX protocol deep dive / six-contract compliance architecture / ONCHAINID / Identity Registry / modular Compliance module / agent forced-transfer & recovery / T-REX Ledger multi-chain orchestration / Apex Group $100B tokenization deal (note: distinct, standard-specific follow-up to the July 2025 `rwa-tokenization` post — not a repeat)
 
 ### Available — High Priority
@@ -197,10 +199,20 @@ Full redesign inspired by `reference-design.webp` (a VAST Data–style layout), 
 | T-REX Reloaded: ERC-3643 & RWA Tokenization | https://www.arrnaya.com/blog/erc-3643-trex-rwa-tokenization |
 | Fully Homomorphic Encryption: The Missing Privacy Layer for Blockchain | https://www.arrnaya.com/blog/fhe-blockchain-privacy-layer |
 | It's the Keys, Not the Chain (crypto hacks / key compromise) | https://www.arrnaya.com/blog/crypto-hacks-key-compromise-security |
+| AI Agent Departments (agent memory, gates, unit economics) | https://www.arrnaya.com/blog/ai-agent-departments-architecture |
 
 ---
 
 ## 📋 Decisions Log
+
+### 2026-12-17 — AI Agent Departments Blog Published
+**Decision:** Publish 17th blog post: AI Agent Departments: The Memory, Autonomy Gates, and Unit Economics Behind a Three-Person Company
+**Scope:** Created `/app/blog/ai-agent-departments-architecture/page.tsx`, updated blog index, sitemap (blog index lastModified → 2026-12-17), memory.md
+**Source:** User-provided PDF "The Founder's Guide to AI Agent Teams" (credited by name, not linked or committed) + Greg Isenberg × Kenshi Arasaki interview (YouTube `oYPrhYiPaMY`, published 2026-12-09, embedded, with timestamp deep links). Claims checked against the moderncreator.app transcript linked in the PDF. Memory benchmark from garrytan/gbrain-evals (2026-12-14).
+**Figure notes:** Revenue is self-reported: $80M run rate in the intro vs ~$70M gross when Arasaki annualizes Sensor Tower. Company has three founders despite the "1-person" video title. GBrain's 94.4% is a research prototype; the released version scored 69.4%.
+**Verification:** SQL samples run in PGlite with pgvector, gate logic run in Node.
+**Design:** Sage `#74805e` primary + terracotta `#c2703f` secondary, gold for caveats, red for stop conditions. Added VideoObject JSON-LD. Page uses small local helper components (P, Section, Code, Table, Quote, Steps) in place of repeated inline markup; rendered structure is unchanged.
+**Status:** COMPLETE
 
 ### 2026-10-30 — Key-Compromise / Crypto Hack Losses Blog Published (breaking-news post)
 **Decision:** Publish 16th blog post: It's the Keys, Not the Chain: Why Private Key Compromise Drives Most Crypto Hack Losses

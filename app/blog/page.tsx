@@ -36,6 +36,15 @@ export const metadata: Metadata = {
 
 const posts = [
   {
+    slug: "ai-agent-departments-architecture",
+    title: "AI Agent Departments: The Memory, Autonomy Gates, and Unit Economics Behind a Three-Person Company",
+    excerpt:
+      "Three founders, nine AI agent departments, about $1,700 a day in model spend. A teardown of the architecture Kenshi Arasaki described to Greg Isenberg: role specs, three-tier memory, a leased task queue, why 20 clean runs still don't justify removing the reviewer, and how to measure cost per accepted result.",
+    category: "AI & Operations",
+    date: "December 2026",
+    readTime: "18 min read",
+  },
+  {
     slug: "crypto-hacks-key-compromise-security",
     title: "It's the Keys, Not the Chain: Why Private Key Compromise Drives Most Crypto Hack Losses",
     excerpt:
